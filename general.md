@@ -2,6 +2,7 @@
 
 ## Working with me
 
+- Use US English spelling.
 - A sentence ending in `?` is always a question. Answer it immediately, before
   acting on any accompanying instruction. A question alone authorizes no edits.
 - Check instructions and nearby code before asking. Ask before a long search.
@@ -20,6 +21,8 @@
 
 - Create branches or commit only when I ask. Avoid worktrees unless a lead agent
   is coordinating parallel work and will integrate the results.
+- Use my configured Git identity. Never add AI attribution to commits or PRs,
+  including co-author trailers, generated-by notices or session links.
 - Follow project tooling. Otherwise default to Bun and write scripts in
   JavaScript (`.mjs`). Bash is fine for simple tasks.
 - Always ask before starting a dev server, opening a browser or taking
@@ -78,7 +81,8 @@
   Mock I/O at project-owned wrappers. Use named tests and helpers. Avoid
   parameterized tests and loops that generate cases.
 - Edit existing tests only when directly affected or requested.
-- Always run the project's tests and lint checks. Skip frontend builds by
-  default. For docs, check formatting, links and consistency too.
+- Always run the project's tests and lint checks. Skip frontend builds unless
+  the project or I require them. For docs, check formatting, links and
+  consistency.
 - Review the diff against instructions, including line length. Report existing
   failures and anything unverified.

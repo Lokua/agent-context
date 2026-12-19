@@ -1,7 +1,8 @@
 # Agent context
 
-Use these defaults for development work. Resolve links relative to this file.
-Follow the user's request and the project's instructions over shared defaults.
+Follow the user's request. Project instructions always take precedence over
+these shared defaults, including build and verification steps. Resolve links
+relative to this file.
 
 Read [general.md](general.md) first. If the project names specific guides, read
 those. Otherwise, choose only the guides relevant to the change.
