@@ -15,6 +15,8 @@
 - Follow the project's class naming convention. Use BEM when starting fresh.
 - Group related rules under the owning selector with native CSS nesting. Use `>`
   for direct children and `&` for states and modifiers.
+- Leave one blank line between rules at every nesting level. Also leave one
+  blank line between declarations and the first nested rule.
 - Use `clsx/lite` where available for conditional classes. Avoid assembling
   class names by string concatenation.
 - Follow Recess order loosely. Start with positioning and offsets (top, right,

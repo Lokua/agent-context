@@ -21,6 +21,8 @@
 
 - Create branches or commit only when I ask. Avoid worktrees unless a lead agent
   is coordinating parallel work and will integrate the results.
+- For requested commits, follow
+  [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/).
 - Use my configured Git identity. Never add AI attribution to commits or PRs,
   including co-author trailers, generated-by notices or session links.
 - Follow project tooling. Otherwise default to Bun and write scripts in
@@ -68,7 +70,9 @@
   Link to dedicated docs. Describe architecture through components, connections
   and environment differences. Omit implementation details.
 - Save plans only on request. Skip agent logs, decision records and reports.
-  Follow changelog rules for important user-facing changes and major refactors.
+- Unless the project specifies otherwise, follow
+  [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Keep entries brief
+  and focused on important user-facing changes and major refactors.
 
 ## Testing and verification
 

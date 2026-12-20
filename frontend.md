@@ -38,6 +38,9 @@
 - Call hooks unconditionally before early returns. Order state, refs, other
   hooks and effects first, then derived values, event handlers and JSX. Name
   callbacks and handlers `on<Event><Target>`, such as `onClickSave`.
+- Pass a named function to `useEffect` that describes the effect's purpose. For
+  `useCallback`, use an anonymous arrow function. The `const` binding already
+  names the handler.
 - Keep render pure. Register effect-specific listeners inside the effect and
   remove the same listeners in cleanup. Use literal JSX strings for static text.
   Split long prop lists across lines.
