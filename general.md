@@ -59,6 +59,14 @@
   spaces. If the formatter changes unrelated lines, keep them and show a short
   diff sample.
 
+## Vertical whitespace
+
+- Group related statements. Separate distinct logical steps with a blank line.
+- Leave one blank line between functions and methods, even when nested.
+- Leave one blank line before and after each conditional, including between
+  consecutive `if` statements. Keep `else if` and `else` branches attached.
+- Skip blank lines at the start and end of a block.
+
 ## Comments and docs
 
 - Prefer clearer code to comments. Follow public API and project conventions.
