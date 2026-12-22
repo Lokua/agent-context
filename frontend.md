@@ -17,8 +17,14 @@
   Preserve unchanged references in immutable updates. Keep pure helpers outside
   components when they need no component state.
 - Prefer function declarations for named handlers and multi-statement helpers.
-  Short arrows can return values implicitly. Use block bodies for side effects,
-  even a single statement. Pass functions directly when signatures match.
+- Use an implicit return only when the caller uses the value. Use a block body
+  for side effects, even a single call. Write
+  `onClick={() => { setOpen(true) }}`, never `onClick={() => setOpen(true)}`,
+  which reads as if the result matters. This includes event handlers and effect
+  cleanups.
+- Pass functions directly when signatures match. Write `connect(receive)`, never
+  `connect((message) => receive(message))`. Wrap only to change the arguments or
+  keep a method's `this`.
 - Compute long interpolations in named variables first. Keep calls and chains
   intact inside template strings. Use straight quotes in code and UI strings.
 - Use strict TypeScript. Declare class fields explicitly and assign them in the
