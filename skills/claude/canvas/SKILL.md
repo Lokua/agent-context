@@ -3,8 +3,8 @@ name: canvas
 description: >-
   Start or wrap up a design session on the current project's Claude Design
   canvas, configured in design/canvas/CANVAS.md. Opens the canvas, syncs it with
-  the repo mirror in design/canvas/, loads the .dc.html format rules, and reads
-  comments sent to Claude. Use at the start of any design task in a project with
+  the repo mirror in design/canvas/ if either changed, and reads comments sent
+  to Claude. Use at the start of any design task in a project with
   design/canvas/CANVAS.md, or with "wrap up" at the end.
 ---
 
@@ -52,53 +52,80 @@ Never ask the user for a canvas URL.
 
 The **published record**, `design/canvas/published.txt`, holds one
 `<git hash-object hash>  project/<file>` line per file: what was last published
-to the canvas. Create it on the first publish if it does not exist.
+to the canvas. Its first line, `version <canvas version id>`, is the canvas
+version those hashes describe. Create the record on the first publish if it does
+not exist.
 
 ## Start (default)
 
-Do these in order, then report in two or three lines and wait for the task.
+Report in two or three lines, then wait for the task. Send calls that don't
+depend on each other together, in one message. Don't read the format rules yet
+(see Working).
 
-1. **Open** the canvas for the user: Artifact `open` with the canvas URL.
-2. **Sync.** Artifact `read` the URL (no `path`; every publish needs it first in
-   the session). Then Artifact `read` with `paths` = every `project/*` file from
-   a `list` with `scope: "files"`, and `out_dir` set to a scratchpad folder
-   (never into the repo). For each file, compare three `git hash-object` hashes:
-   canvas (the scratch copy), repo (the mirror file) and published (its line in
-   the published record).
-   - **Canvas = repo:** in sync. Add the published line if it is missing.
-   - **Canvas = published:** the canvas is behind. Publish the repo copy (see
-     Working) without asking. Repo files missing from the canvas are published
-     the same way.
-   - **Repo = published:** the canvas has editor edits. Copy the scratch copy
-     into the mirror and update the record without asking.
-   - **No published line:** if the canvas hash is in the mirror file's git
-     history (`git rev-parse <commit>:design/canvas/project/<file>` for each
-     commit in `git log --format=%H -- design/canvas/project/<file>`), the
-     canvas is behind: publish without asking. Otherwise treat it as all three
-     differing.
-   - **All three differ:** both sides changed. Publish nothing for that file.
-     Run `git diff --no-index` between the mirror and the scratch copy, and in
-     the report describe concretely what the canvas changed and what the repo
-     changed, recommend one, and ask. Never ask without saying what differs.
+1. **Check.** Together: read `CANVAS.md` and the published record, and compare
+   each mirror file's `git hash-object` hash with its line in the record. With
+   the canvas URL from `CANVAS.md`, then together: **open** the canvas for the
+   user (Artifact `open`), get its live version id (`get_artifact`, or Artifact
+   `read` with no `path`), and read the comments sent to Claude.
+2. **Sync**, by the live version id:
+   - **Same as the record's version line:** the canvas matches the record. Do
+     not list or download anything. If every mirror file matches too, the sync
+     is done. Otherwise publish the files that differ or have no line, without
+     asking.
+   - **Different, no version line, or a recorded file is missing from the
+     mirror:** do a full sync.
+3. **Comments.** List only open ones in the report. Never mention resolved
+   threads.
 
-   Canvas files missing from the repo are editor additions: copy them in.
+### Full sync
 
-3. **Rules.** Artifact `read` with `paths`: `SKILL.md` and
-   `artifact-type/reference/format.md`. Follow them for every edit, including
-   that a publish refused over someone's newer edit means re-read that file and
-   redo the change.
-4. **Comments.** Read comments sent to Claude with the ArtifactComments tool and
-   list only open ones in the report. Never mention resolved threads.
+List the canvas files (`list_files`, or Artifact `list` with `scope: "files"`)
+and consider only `project/*`. Where the listing gives a `sha256` equal to the
+mirror file's (`shasum -a 256`), the file is in sync: don't download it. Read
+the rest in one call with `paths`, saved to a scratchpad folder, never into the
+repo. For each, compare three `git hash-object` hashes: canvas (the scratch
+copy), repo (the mirror file) and published (its line in the record).
+
+- **Canvas = repo:** in sync. Set the published line if it is missing or old.
+- **Canvas = published:** the canvas is behind. Publish the repo copy (see
+  Working) without asking. Repo files missing from the canvas are published the
+  same way.
+- **Repo = published:** the canvas has editor edits. Copy the scratch copy into
+  the mirror and update the record without asking.
+- **No published line:** if the canvas hash is in the mirror file's git history
+  (`git rev-parse <commit>:design/canvas/project/<file>` for each commit in
+  `git log --format=%H -- design/canvas/project/<file>`), the canvas is behind:
+  publish without asking. Otherwise treat it as all three differing.
+- **All three differ:** both sides changed. Publish nothing for that file. Run
+  `git diff --no-index` between the mirror and the scratch copy, and in the
+  report describe concretely what the canvas changed and what the repo changed,
+  recommend one, and ask. Never ask without saying what differs.
+
+Canvas files missing from the repo are editor additions: copy them in.
+
+Set the version line last, and only when every canvas file matches its line in
+the record: to the version you listed, or the one your last publish returned. If
+any file is unresolved, remove the version line so the next Start does a full
+sync.
 
 ## Working
 
+- **Rules.** Before the first canvas edit in the session, and not sooner, read
+  the canvas's own `SKILL.md` and `artifact-type/reference/format.md` (Artifact
+  `read` or `read_file` with `paths`). Follow them for every edit. Publishing
+  mirror files unchanged during a sync doesn't need them.
+- Before every publish outside a full sync, get the live version id. If it isn't
+  the one on the record's version line, do a full sync first: someone else may
+  have changed the canvas. If a publish is refused over a newer edit, do the
+  same, then redo the change on the newer file.
 - Edit files in the mirror, then publish only the changed files: Artifact
   publish with the canvas URL, `root: design/canvas`, `file_path` = one changed
   file's absolute path, `files` = the others by `project/...` path, and `null`
   for removed files. After every successful publish, set each sent file's line
   in the published record to its `git hash-object` hash (delete the line for a
-  removed file). Changing a mirror file without publishing it is fine: the next
-  Start publishes it.
+  removed file). Outside a full sync, also set the version line to the version
+  the publish returned. Changing a mirror file without publishing it is fine:
+  the next Start publishes it.
 - Before changing `canvas.json`, re-read it from the canvas (layouts move in the
   editor without changing other files).
 - New explorations go where `CANVAS.md` says (usually a Staging section). Prefer
@@ -113,8 +140,9 @@ Do these in order, then report in two or three lines and wait for the task.
 
 ## Wrap up (`/canvas wrap up`)
 
-1. **Sync** exactly as in Start, so editor edits land in the repo and the
-   canvas, the mirror and the published record agree.
+1. **Sync** as in Start steps 1 and 2, without reopening the canvas, so editor
+   edits land in the repo and the canvas, the mirror and the published record
+   agree.
 2. Show `git status --short design/canvas`. Commit only if the user asks.
 3. **Port brief.** If the session changed any artboard or the canvas stylesheet,
    write a concise brief for a worker agent. It tells the worker to follow
