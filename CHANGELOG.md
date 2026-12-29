@@ -4,8 +4,10 @@
 
 ### Added
 
-- The shared `oa` skill opens the current project's local Open Artifacts
-  canvas in Claude Code and Codex.
+- The shared `oa` skill opens the current project's local Open Artifacts canvas
+  in Claude Code and Codex. A shared script registers an existing
+  `design/canvas/` in place on first use and returns only the editor URL to the
+  agent.
 
 ### Fixed
 
