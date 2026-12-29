@@ -2,6 +2,11 @@
 
 ## 2026-12-29
 
+### Added
+
+- The shared `oa` skill opens the current project's local Open Artifacts
+  canvas in Claude Code and Codex.
+
 ### Fixed
 
 - The Claude Canvas skill opens the canvas in the app's Artifacts pane again
