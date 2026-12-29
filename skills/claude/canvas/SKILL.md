@@ -87,11 +87,11 @@ own sign-in, so the user has to sign in again.
 - **If only the `claude-artifacts` tools exist:** they have no `open`, and the
   Artifacts pane shows only what this session has published. So open it after
   Sync instead:
-  1. If the sync published nothing, republish the smallest `.dc.html` mirror file
-     unchanged: read it, call `list_files`, check that its `sha256` there equals
-     the mirror file's, then `publish_files` with `mode: "patch"` and the live
-     version as `base_version`. If the hashes differ or the publish is refused,
-     do a full sync instead of forcing it.
+  1. If the sync published nothing, republish the smallest `.dc.html` mirror
+     file unchanged: read it, call `list_files`, check that its `sha256` there
+     equals the mirror file's, then `publish_files` with `mode: "patch"` and the
+     live version as `base_version`. If the hashes differ or the publish is
+     refused, do a full sync instead of forcing it.
   2. Set the record's version line to the version returned, under the same
      conditions as any other publish.
   3. Call `show_pane` with pane `artifact`.
