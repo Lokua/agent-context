@@ -65,8 +65,8 @@ depend on each other together, in one message. Don't read the format rules yet
 1. **Check.** Together: read `CANVAS.md` and the published record, and compare
    each mirror file's `git hash-object` hash with its line in the record. With
    the canvas URL from `CANVAS.md`, then together: **open** the canvas for the
-   user (Artifact `open`), get its live version id (`get_artifact`, or Artifact
-   `read` with no `path`), and read the comments sent to Claude.
+   user (see Opening the canvas), get its live version id (`get_artifact`, or
+   Artifact `read` with no `path`), and read the comments sent to Claude.
 2. **Sync**, by the live version id:
    - **Same as the record's version line:** the canvas matches the record. Do
      not list or download anything. If every mirror file matches too, the sync
@@ -76,6 +76,27 @@ depend on each other together, in one message. Don't read the format rules yet
      mirror:** do a full sync.
 3. **Comments.** List only open ones in the report. Never mention resolved
    threads.
+
+### Opening the canvas
+
+The canvas opens in the app's Artifacts pane. Never load its URL with a browser
+tool (`preview_start`, `navigate`, Claude in Chrome): the browser pane has its
+own sign-in, so the user has to sign in again.
+
+- **If the `Artifact` tool exists:** use its `open` action, during Check.
+- **If only the `claude-artifacts` tools exist:** they have no `open`, and the
+  Artifacts pane shows only what this session has published. So open it after
+  Sync instead:
+  1. If the sync published nothing, republish the smallest `.dc.html` mirror file
+     unchanged: read it, call `list_files`, check that its `sha256` there equals
+     the mirror file's, then `publish_files` with `mode: "patch"` and the live
+     version as `base_version`. If the hashes differ or the publish is refused,
+     do a full sync instead of forcing it.
+  2. Set the record's version line to the version returned, under the same
+     conditions as any other publish.
+  3. Call `show_pane` with pane `artifact`.
+
+If the canvas still doesn't open, say so and link it in the report.
 
 ### Full sync
 
