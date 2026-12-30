@@ -7,8 +7,8 @@ relative to this file.
 Read [general.md](general.md) first. If the project names specific guides, read
 those. Otherwise, choose only the guides relevant to the change.
 
-- [frontend.md](frontend.md) covers JavaScript, TypeScript, React and browser
-  UI.
+- [frontend.md](frontend.md) covers JavaScript, TypeScript and browser UI.
+- [react.md](react.md) covers React. Read it only when the task involves React.
 - [css.md](css.md) covers layout, styling and themes, including CSS-in-JS.
 - [rust.md](rust.md) covers Rust module organization and rustdoc.
 

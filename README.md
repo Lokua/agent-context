@@ -60,4 +60,5 @@ a line like this under the block.
 
 ```markdown
 For this project, follow `frontend.md` and `css.md` from agent-context.
+Also follow `react.md` when the change involves React.
 ```

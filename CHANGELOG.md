@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-30
+
+### Added
+
+- React components follow a folder hierarchy that matches the layout, with one
+  component per file. Each starts as a single file and becomes a folder when it
+  needs its own parts. Generic design system components live in
+  `src/components/`.
+
+### Changed
+
+- Moved the React guidelines into `react.md` so agents load them only for
+  React work.
+
 ## 2026-12-29
 
 ### Added

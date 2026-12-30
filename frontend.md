@@ -7,21 +7,18 @@
   external and internal groups with a blank line. Use `./` for neighbors.
 - Use camelCase for variables, functions and constants, including lookup
   objects. Reserve capitals for conventional names such as `PI`. Match class and
-  component files to their PascalCase names. Name hooks and files `useName`.
+  component files to their PascalCase names.
 - Expand every nonempty object literal across multiple lines, one property or
-  spread per line. This includes callback results and JSX props.
+  spread per line. This includes callback results.
 - Always brace conditionals. Name compound conditions. In pure functions, use
   early returns and a final return. Reserve `else` branches for side effects or
   assignments.
 - Write pure calculations and transformations as small, composable functions.
-  Preserve unchanged references in immutable updates. Keep pure helpers outside
-  components when they need no component state.
+  Preserve unchanged references in immutable updates.
 - Prefer function declarations for named handlers and multi-statement helpers.
 - Use an implicit return only when the caller uses the value. Use a block body
   for side effects, even a single call. Write
-  `onClick={() => { setOpen(true) }}`, never `onClick={() => setOpen(true)}`,
-  which reads as if the result matters. This includes event handlers and effect
-  cleanups.
+  `() => { setOpen(true) }` for an event handler whose return value is ignored.
 - Pass functions directly when signatures match. Write `connect(receive)`, never
   `connect((message) => receive(message))`. Wrap only to change the arguments or
   keep a method's `this`.
@@ -31,37 +28,15 @@
   constructor body. Avoid parameter properties.
 - Skip JSDoc unless the domain is math-heavy.
 
-## React
-
-- Use a named default function for the main component. Start with imports,
-  reusable styles, constants and types. Put helper function declarations below
-  the component. When using `const` helpers, define them above the component
-  that uses them. Choose the form that reads best in context.
-- Declare local props as `Props` and give exported props a component-specific
-  name. Inline a trivial children-only type. List data before callbacks and
-  destructure props in the parameter list. Derive native wrappers from the
-  element's attribute types, override changed fields and forward `...rest`.
-- Call hooks unconditionally before early returns. Order state, refs, other
-  hooks and effects first, then derived values, event handlers and JSX. Name
-  callbacks and handlers `on<Event><Target>`, such as `onClickSave`.
-- Pass a named function to `useEffect` that describes the effect's purpose. For
-  `useCallback`, use an anonymous arrow function. The `const` binding already
-  names the handler.
-- Keep render pure. Register effect-specific listeners inside the effect and
-  remove the same listeners in cleanup. Use literal JSX strings for static text.
-  Split long prop lists across lines.
-- Give a shared context separate `Context.ts`, `Provider.tsx` and `useName.ts`
-  modules. Expose its API through `index.ts`. Preserve Fast Refresh by keeping
-  unrelated exports out of component modules.
-
 ## Data and navigation
 
 - Coordinate state, API requests and host messages in the application, data or
   bridge layer. Give views values and callbacks. Keep transport details behind
   named operations.
-- For replaceable reads, cancel superseded requests and clean up on unmount.
-  Only the latest request may update state or cache. Preserve error and status
-  details. Cache successful reads only and invalidate them explicitly.
+- For replaceable reads, cancel superseded requests and clean up when the view
+  is removed. Only the latest request may update state or cache. Preserve error
+  and status details. Cache successful reads only and invalidate them
+  explicitly.
 - Use kebab-case URL segments. Put shareable filters, searches, sorting, pages
   and tabs in query parameters so reloads and browser navigation preserve them.
 
@@ -70,9 +45,9 @@
 - Use title case for headings and sentence case for controls and messages. Show
   values with their units. Preserve real behavior and data when porting approved
   designs. Treat sample values as fixtures.
-- Associate labels with controls using `htmlFor` and unique IDs. Use
-  `aria-labelledby` for existing labels, including read-only values. Scope IDs
-  by component, field and instance when repeated.
+- Associate labels with controls using HTML's `for` attribute and unique IDs.
+  Use `aria-labelledby` for existing labels, including read-only values. Scope
+  IDs by component, field and instance when repeated.
 - Give informative images accessible names. Use `role="img"` for nonnative
   images and `aria-describedby` for longer descriptions. Use real buttons for
   symbolic actions, label the action and hide decorative glyphs from readers.
