@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-31
+
+### Changed
+
+- The shared `oa` skill opens registered canvases from local metadata and can
+  recover a missing editor after a plugin update when the service is idle.
+
 ## 2026-12-30
 
 ### Added
