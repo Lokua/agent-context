@@ -6,7 +6,7 @@ borrowing this setup, read [general.md](general.md) first. It includes my
 preferences for everything from Git to how often an agent should ask me
 questions.
 
-## How I set it up
+## How I Set It Up
 
 I keep a local checkout so agents can read the guides offline and pick up
 uncommitted changes.
@@ -15,7 +15,7 @@ uncommitted changes.
 git clone https://github.com/Lokua/agent-context.git ~/code/agent-context
 ```
 
-I append the [Shared development standards](#shared-development-standards) to
+I append the [Shared Development Standards](#shared-development-standards) to
 each tool's global instructions, leaving any existing instructions in place.
 
 - Codex uses `~/.codex/AGENTS.md`.
@@ -25,7 +25,7 @@ each tool's global instructions, leaving any existing instructions in place.
 In Claude Code I also put `@~/code/agent-context/CONTEXT.md` on its own line in
 my global file to load the local guide at startup.
 
-## Copy into a project
+## Copy into a Project
 
 I use the same standards in a project's `AGENTS.md` so contributors can follow
 the conventions without my dotfiles. Keep project requirements and commands in
@@ -38,7 +38,7 @@ repository root and add your project-specific instructions and commands.
 <a name="shared-development-standards"></a>
 
 ```markdown
-## Shared development standards
+## Shared Development Standards
 
 For development tasks, follow Lokua's agent-context defaults. Project
 instructions always take precedence.

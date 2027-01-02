@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-02
+
+### Changed
+
+- Made Title Case for headings a general practice and applied it across the
+  agent-context guides.
+
 ## 2026-12-31
 
 ### Changed

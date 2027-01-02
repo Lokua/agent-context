@@ -1,6 +1,6 @@
 # JavaScript and TypeScript
 
-## Modules and functions
+## Modules and Functions
 
 - Group imports from framework and external libraries through shared packages,
   project aliases and finally relative imports, furthest to nearest. Separate
@@ -28,7 +28,7 @@
   constructor body. Avoid parameter properties.
 - Skip JSDoc unless the domain is math-heavy.
 
-## Data and navigation
+## Data and Navigation
 
 - Coordinate state, API requests and host messages in the application, data or
   bridge layer. Give views values and callbacks. Keep transport details behind
@@ -40,11 +40,11 @@
 - Use kebab-case URL segments. Put shareable filters, searches, sorting, pages
   and tabs in query parameters so reloads and browser navigation preserve them.
 
-## UI and accessibility
+## UI and Accessibility
 
-- Use title case for headings and sentence case for controls and messages. Show
-  values with their units. Preserve real behavior and data when porting approved
-  designs. Treat sample values as fixtures.
+- Use sentence case for controls and messages. Show values with their units.
+  Preserve real behavior and data when porting approved designs. Treat sample
+  values as fixtures.
 - Associate labels with controls using HTML's `for` attribute and unique IDs.
   Use `aria-labelledby` for existing labels, including read-only values. Scope
   IDs by component, field and instance when repeated.
@@ -55,7 +55,7 @@
   handling. In long dialogs, keep actions visible while the content scrolls.
 - Prefer text rendering. Sanitize untrusted HTML or SVG before injecting it.
 
-## Tests and checks
+## Tests and Checks
 
 - Colocate tests beside the source using its base name and the project's test
   suffix. Ensure the package test command discovers them.

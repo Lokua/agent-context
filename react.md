@@ -1,6 +1,6 @@
 # React
 
-## Files and folders
+## Files and Folders
 
 - Organize files by the component hierarchy, so opening folders follows the page
   from its layout down to its parts. Avoid flat folders of unrelated components.

@@ -1,8 +1,9 @@
 # General
 
-## Working with me
+## Working with Me
 
 - Use US English spelling.
+- Use title case for headings.
 - A sentence ending in `?` is always a question. Answer it immediately, before
   acting on any accompanying instruction. A question alone authorizes no edits.
 - Check instructions and nearby code before asking. Ask before a long search.
@@ -17,7 +18,7 @@
 - Feel free to suggest extra features, persistent logging, retries, timeouts or
   telemetry. Add them only on request.
 
-## Git and tooling
+## Git and Tooling
 
 - Create branches or commit only when I ask. Avoid worktrees unless a lead agent
   is coordinating parallel work and will integrate the results.
@@ -59,7 +60,7 @@
   spaces. If the formatter changes unrelated lines, keep them and show a short
   diff sample.
 
-## Vertical whitespace
+## Vertical Whitespace
 
 - Group related statements. Separate distinct logical steps with a blank line.
 - Leave one blank line between functions and methods, even when nested.
@@ -67,7 +68,7 @@
   consecutive `if` statements. Keep `else if` and `else` branches attached.
 - Skip blank lines at the start and end of a block.
 
-## Comments and docs
+## Comments and Docs
 
 - Prefer clearer code to comments. Follow public API and project conventions.
   Explain workarounds. Explain math line by line in plain language, including
@@ -82,7 +83,7 @@
   [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Keep entries brief
   and focused on important user-facing changes and major refactors.
 
-## Testing and verification
+## Testing and Verification
 
 - Add the smallest test worth maintaining for a specific risk. Follow project
   policy. Test costly failures more deeply. Ignore coverage percentages. When

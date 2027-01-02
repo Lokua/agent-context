@@ -1,6 +1,6 @@
 # CSS
 
-## Where styles belong
+## Where Styles Belong
 
 - Default to CSS files. Avoid inline `style` attributes and JSX `style` props.
 - If the project already uses CSS-in-JS, follow its established approach. A
@@ -23,7 +23,7 @@
   bottom, left), then display and layout, dimensions, padding and margins,
   typography and paint. Preserve order where it affects the cascade.
 
-## Sizing and themes
+## Sizing and Themes
 
 - Follow the project's conventions for all units, including line heights.
 - Define reusable spacing, sizing and colors as custom properties. Keep raw

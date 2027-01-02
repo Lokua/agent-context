@@ -5,7 +5,7 @@ Add project-specific instructions here. Include setup, test, and lint commands
 and any conventions contributors need to follow in this repository.
 -->
 
-## Shared development standards
+## Shared Development Standards
 
 For development tasks, follow Lokua's agent-context defaults. Project
 instructions always take precedence.

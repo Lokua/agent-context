@@ -1,4 +1,4 @@
-# Agent context
+# Agent Context
 
 Follow the user's request. Project instructions always take precedence over
 these shared defaults, including build and verification steps. Resolve links
